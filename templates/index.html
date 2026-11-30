@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block content %}
+<section class="hero wrap"><div class="hero-copy"><div class="eyebrow"><i class="pulse"></i> THE SHINOBI DATA UNIVERSE</div>
+<h1>Power has a<br><span>new perspective.</span></h1><p class="hero-sub">Explore the shinobi world through character intelligence, power scaling and head-to-head analysis.</p>
+<div class="hero-actions"><a class="btn btn-primary" href="/characters">Explore database →</a><a class="btn btn-quiet" href="/compare">Compare fighters</a></div>
+<div class="hero-metrics"><div><strong>{{ total }}</strong><small>CHARACTERS INDEXED</small></div><div><strong>06</strong><small>CORE COMBAT STATS</small></div><div><strong>∞</strong><small>WAYS TO SCALE</small></div></div></div>
+<div class="hero-art"><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="hero-core"><span>忍</span></div><div class="floating-tag tag-top">CHARACTER INTELLIGENCE <b>01 / 03</b></div><div class="floating-tag tag-bottom">● POWER ANALYSIS SYSTEM <b>ONLINE</b></div></div></section>
+<section class="section wrap"><div class="section-head"><div><div class="eyebrow">THE INDEX</div><h2>Explore the universe.</h2><p>Every character. Every ability. A deeper look at power.</p></div><a class="text-link" href="/characters">View all characters ↗</a></div>
+<div class="feature-grid"><a class="feature-card feature-large" href="/characters"><span class="feature-icon">◈</span><div><small>01 / DATABASE</small><h3>The character index</h3><p>Discover shinobi, clans, abilities and their place in the power spectrum.</p></div><span class="feature-arrow">↗</span></a>
+<a class="feature-card" href="/rankings"><span class="feature-icon">↗</span><div><small>02 / RANKINGS</small><h3>Power hierarchy</h3><p>Explore editorial power tiers.</p></div><span class="feature-arrow">↗</span></a>
+<a class="feature-card" href="/compare"><span class="feature-icon">⚔</span><div><small>03 / BATTLE LAB</small><h3>Head to head</h3><p>Put two characters under the microscope.</p></div><span class="feature-arrow">↗</span></a></div></section>
+<section class="section wrap"><div class="section-head"><div><div class="eyebrow">THE POWER BOARD</div><h2>Top of the index.</h2><p>Sorted by the dataset's editorial overall score.</p></div><a class="text-link" href="/rankings">Full rankings ↗</a></div>
+<div class="character-grid">{% for c in ranked %}{% include "_character_card.html" %}{% endfor %}</div></section>
+<section class="section wrap"><div class="notice"><div class="notice-symbol">ⓘ</div><div><b>Power scaling is interpretive.</b><p>Scores and tiers are editorial estimates from this database, not official Naruto/Boruto statistics. Forms, context and matchups can change outcomes.</p></div></div></section>{% endblock %}

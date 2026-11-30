@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block title %}Character Index — SHINOBI INDEX{% endblock %}{% block content %}
+<section class="page-hero wrap"><div class="eyebrow">THE COMPLETE ROSTER</div><h1>Character <span>index.</span></h1><p>Search the database. Find the details. Follow the power.</p></section>
+<section class="wrap section"><form class="filter-bar" method="get"><div class="search-box">⌕ <input name="q" value="{{ filters.q }}" placeholder="Search names, clans, abilities..."></div>
+<select name="series"><option value="">All series / arcs</option>{% for v in series %}<option value="{{ v }}" {{ 'selected' if filters.series==v else '' }}>{{ v }}</option>{% endfor %}</select>
+<select name="tier"><option value="">All power tiers</option>{% for v in tiers %}<option value="{{ v }}" {{ 'selected' if filters.tier==v else '' }}>{{ v }}</option>{% endfor %}</select>
+<select name="role"><option value="">All roles</option>{% for v in roles %}<option value="{{ v }}" {{ 'selected' if filters.role==v else '' }}>{{ v }}</option>{% endfor %}</select>
+<select name="sort"><option value="power" {{ 'selected' if filters.sort=='power' else '' }}>Power: high to low</option><option value="name" {{ 'selected' if filters.sort=='name' else '' }}>Name: A–Z</option><option value="speed" {{ 'selected' if filters.sort=='speed' else '' }}>Speed</option><option value="attack" {{ 'selected' if filters.sort=='attack' else '' }}>Attack</option></select>
+<button class="btn btn-primary" type="submit">Apply</button></form>
+<div class="results-line"><span><b>{{ characters|length }}</b> characters found</span><a href="/characters" class="text-link">Reset filters ↺</a></div>
+<div class="character-grid">{% for c in characters %}{% include "_character_card.html" %}{% else %}<div class="empty-state">No characters match those filters. Try another search.</div>{% endfor %}</div></section>{% endblock %}

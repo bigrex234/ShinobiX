@@ -1,0 +1,5 @@
+<a class="character-card" href="/character/{{ c.slug }}"><div class="portrait-wrap">
+<img src="{{ c.portrait }}" alt="{{ c.display_name }}" loading="lazy" onerror="this.onerror=null;this.src='/portrait/{{ c.slug }}.svg'">
+<span class="portrait-score">{{ "%.1f"|format(c.overall_score) }}</span></div>
+<div class="card-info"><div class="card-kicker">{{ c.series_arc }}</div><h3>{{ c.display_name }}</h3><p>{{ c.suggested_power_tier }}</p>
+<div class="card-bottom"><span>{{ c.combat_style_tag }}</span><span class="card-arrow">↗</span></div></div></a>
